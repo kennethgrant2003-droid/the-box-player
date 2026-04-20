@@ -241,9 +241,10 @@ export default function BeatLevelPlayer() {
 
     const analyser = analyserRef.current;
     const data = dataRef.current;
+    if (!data) return;
 
     const animate = () => {
-      analyser.getByteFrequencyData(data);
+      analyser.getByteFrequencyData(data as unknown as Uint8Array<ArrayBuffer>);
 
       const nextBars = Array.from({ length: BAR_COUNT }, (_, i) => {
         const start = Math.floor((i / BAR_COUNT) * data.length);
